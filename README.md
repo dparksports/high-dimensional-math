@@ -25,6 +25,7 @@ A complete architectural guide, optimization framework, and reproducible benchma
 ## 📚 In-Depth Guides
 
 - 📊 **[`PERFORMANCE_OPTIMIZATION_TABLE.md`](./PERFORMANCE_OPTIMIZATION_TABLE.md)**: Comprehensive master reference matrix comparing CISC x86-64, ARMv9, RTX 4090, and RTX 5090 across all operations, latencies, bottlenecks, and optimization stacks.
+- ⚡ **[`BATCH_VECTOR_ADDITION_EFFICIENCY_GUIDE.md`](./BATCH_VECTOR_ADDITION_EFFICIENCY_GUIDE.md)**: Optimal batch sizing, cache saturation thresholds (L1/L2 vs L3/LLC vs DRAM/VRAM), and maximum physical vector capacities per device type.
 - 📘 **[`VECTOR_MATRIX_ARITHMETIC_GUIDE.md`](./VECTOR_MATRIX_ARITHMETIC_GUIDE.md)**: Architectural analysis of CISC x86-64 (AVX-512, AMX) vs. ARM (NEON, SVE, SME), GotoBLAS 5-layer cache blocking, non-temporal stores, and NUMA first-touch allocation.
 - 📗 **[`GPU_ACCELERATION_4090_5090_GUIDE.md`](./GPU_ACCELERATION_4090_5090_GUIDE.md)**: NVIDIA RTX 4090 (Ada Lovelace) vs. RTX 5090 (Blackwell) comparison for $10,000$ vector and matrix compute, analyzing 128 MB L2 cache, GDDR7 1.8 TB/s bandwidth, 5th Gen Blackwell Tensor Cores, and PCIe Gen 5.
 
@@ -82,21 +83,23 @@ When working with single-precision floating point numbers (`FP32` / 4 bytes per 
 The repository includes a complete Python and C test harness:
 
 ```
-├── PERFORMANCE_OPTIMIZATION_TABLE.md   # Master CPU & GPU performance & optimization matrix
-├── VECTOR_MATRIX_ARITHMETIC_GUIDE.md   # CPU architectural & mathematical guide
-├── GPU_ACCELERATION_4090_5090_GUIDE.md # RTX 4090 vs RTX 5090 GPU acceleration guide
-├── LICENSE                             # Apache 2.0 License
-├── README.md                           # Documentation & quickstart
-├── requirements.txt                    # Python dependencies
-├── run_all_benchmarks.py               # Master benchmark orchestrator
-├── benchmark_vector_arithmetic.py      # Single & batch vector FMA benchmarks
-├── benchmark_matrix_addition.py        # 10,000 x 10,000 matrix addition benchmarks
-├── benchmark_matrix_multiplication.py  # GEMM scaling up to 10,000 x 10,000 (2 TFLOPs)
-├── benchmark_gpu_4090_5090.py          # RTX 4090 vs 5090 GPU benchmark comparison
-├── custom_simd_kernel.c                # C intrinsics (AVX-512, AVX2+FMA, NEON)
-├── benchmark_c_simd.py                 # Python ctypes interface for C SIMD kernels
+├── PERFORMANCE_OPTIMIZATION_TABLE.md        # Master CPU & GPU performance & optimization matrix
+├── BATCH_VECTOR_ADDITION_EFFICIENCY_GUIDE.md# Batch vector addition sizing & efficiency guide
+├── VECTOR_MATRIX_ARITHMETIC_GUIDE.md        # CPU architectural & mathematical guide
+├── GPU_ACCELERATION_4090_5090_GUIDE.md      # RTX 4090 vs RTX 5090 GPU acceleration guide
+├── LICENSE                                  # Apache 2.0 License
+├── README.md                                # Documentation & quickstart
+├── requirements.txt                         # Python dependencies
+├── run_all_benchmarks.py                    # Master benchmark orchestrator
+├── benchmark_vector_arithmetic.py           # Single & batch vector FMA benchmarks
+├── benchmark_batch_vector_capacity.py       # Batch vector addition scaling & cache bounds
+├── benchmark_matrix_addition.py             # 10,000 x 10,000 matrix addition benchmarks
+├── benchmark_matrix_multiplication.py       # GEMM scaling up to 10,000 x 10,000 (2 TFLOPs)
+├── benchmark_gpu_4090_5090.py               # RTX 4090 vs 5090 GPU benchmark comparison
+├── custom_simd_kernel.c                     # C intrinsics (AVX-512, AVX2+FMA, NEON)
+├── benchmark_c_simd.py                      # Python ctypes interface for C SIMD kernels
 └── docs/
-    └── assets/                         # High-res architectural infographics
+    └── assets/                              # High-res architectural infographics
 ```
 
 ### Empirical Results (Measured at $N = 10,000$)
