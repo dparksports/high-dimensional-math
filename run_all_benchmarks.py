@@ -10,6 +10,7 @@ import benchmark_vector_arithmetic
 import benchmark_matrix_addition
 import benchmark_matrix_multiplication
 import benchmark_c_simd
+import benchmark_gpu_4090_5090
 
 
 def main():
@@ -28,6 +29,9 @@ def main():
 
     print("\n>>> SECTION 4: Native C SIMD Intrinsics (AVX2/AVX-512/NEON) via ctypes")
     benchmark_c_simd.run_c_benchmarks()
+
+    print("\n>>> SECTION 5: GPU Acceleration (NVIDIA RTX 4090 vs RTX 5090)")
+    benchmark_gpu_4090_5090.run_gpu_comparison()
 
     print("\n" + "#" * 80)
     print("ALL BENCHMARKS COMPLETED SUCCESSFULLY!")

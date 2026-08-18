@@ -112,3 +112,11 @@ At $N = 10,000$, a single matrix spans $400\text{ MB}$, and 3 matrices take $1.2
    - **NumPy / SciPy** linked against OpenBLAS/MKL.
 3. **Tier 3 (Custom C/C++ Extensions)**:
    - Using intrinsic headers `<immintrin.h>` (x86) or `<arm_neon.h>` / `<arm_sve.h>` (ARM) wrapped via `ctypes` or `cffi`.
+
+---
+
+## 6. GPU Acceleration (RTX 4090 vs. RTX 5090)
+
+For an in-depth hardware architecture comparison and performance analysis scaling beyond CPUs to the **NVIDIA GeForce RTX 4090 (Ada Lovelace)** and **RTX 5090 (Blackwell)** with GDDR7 1.8 TB/s memory bandwidth, 128 MB L2 cache, and 5th Gen Blackwell Tensor Cores, see:
+- 📗 **[`GPU_ACCELERATION_4090_5090_GUIDE.md`](./GPU_ACCELERATION_4090_5090_GUIDE.md)**
+
