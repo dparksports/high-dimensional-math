@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""
+run_all_benchmarks.py
+======================
+Orchestrates and executes all vector and matrix benchmarks for N = 10,000.
+"""
+
+import sys
+import benchmark_vector_arithmetic
+import benchmark_matrix_addition
+import benchmark_matrix_multiplication
+import benchmark_c_simd
+
+
+def main():
+    print("#" * 80)
+    print("RUNNING COMPLETE HIGH-PERFORMANCE VECTOR & MATRIX ARITHMETIC SUITE (N = 10,000)")
+    print("#" * 80)
+
+    print("\n>>> SECTION 1: Vector Arithmetic (Single Vector & Large Batches)")
+    benchmark_vector_arithmetic.run_benchmarks()
+
+    print("\n>>> SECTION 2: Matrix Addition (10,000 x 10,000 - 1.2 GB Working Set)")
+    benchmark_matrix_addition.run_benchmarks()
+
+    print("\n>>> SECTION 3: Matrix Multiplication (GEMM Scaling up to 10,000 x 10,000)")
+    benchmark_matrix_multiplication.run_gemm_benchmarks()
+
+    print("\n>>> SECTION 4: Native C SIMD Intrinsics (AVX2/AVX-512/NEON) via ctypes")
+    benchmark_c_simd.run_c_benchmarks()
+
+    print("\n" + "#" * 80)
+    print("ALL BENCHMARKS COMPLETED SUCCESSFULLY!")
+    print("#" * 80)
+
+
+if __name__ == "__main__":
+    main()

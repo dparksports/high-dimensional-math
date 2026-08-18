@@ -1,0 +1,29 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Compiled Shared Objects & Binaries
+*.so
+*.o
+*.dylib
+*.dll
+libcustom_simd.so
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Benchmark logs & temp files
+*.log
+scratch/
