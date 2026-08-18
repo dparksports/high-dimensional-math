@@ -24,6 +24,7 @@ A complete architectural guide, optimization framework, and reproducible benchma
 
 ## 📚 In-Depth Guides
 
+- 📊 **[`PERFORMANCE_OPTIMIZATION_TABLE.md`](./PERFORMANCE_OPTIMIZATION_TABLE.md)**: Comprehensive master reference matrix comparing CISC x86-64, ARMv9, RTX 4090, and RTX 5090 across all operations, latencies, bottlenecks, and optimization stacks.
 - 📘 **[`VECTOR_MATRIX_ARITHMETIC_GUIDE.md`](./VECTOR_MATRIX_ARITHMETIC_GUIDE.md)**: Architectural analysis of CISC x86-64 (AVX-512, AMX) vs. ARM (NEON, SVE, SME), GotoBLAS 5-layer cache blocking, non-temporal stores, and NUMA first-touch allocation.
 - 📗 **[`GPU_ACCELERATION_4090_5090_GUIDE.md`](./GPU_ACCELERATION_4090_5090_GUIDE.md)**: NVIDIA RTX 4090 (Ada Lovelace) vs. RTX 5090 (Blackwell) comparison for $10,000$ vector and matrix compute, analyzing 128 MB L2 cache, GDDR7 1.8 TB/s bandwidth, 5th Gen Blackwell Tensor Cores, and PCIe Gen 5.
 
@@ -81,6 +82,7 @@ When working with single-precision floating point numbers (`FP32` / 4 bytes per 
 The repository includes a complete Python and C test harness:
 
 ```
+├── PERFORMANCE_OPTIMIZATION_TABLE.md   # Master CPU & GPU performance & optimization matrix
 ├── VECTOR_MATRIX_ARITHMETIC_GUIDE.md   # CPU architectural & mathematical guide
 ├── GPU_ACCELERATION_4090_5090_GUIDE.md # RTX 4090 vs RTX 5090 GPU acceleration guide
 ├── LICENSE                             # Apache 2.0 License
